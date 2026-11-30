@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T15:45:48Z",
+  "generated_at": "2026-11-30T19:35:21Z",
   "source": "football-data.co.uk (usage privé, whitelist)",
   "league_code": "E0",
   "season": "2627",
@@ -421,13 +421,13 @@
         "encaisses_mt2": 8.0
       },
       "ext": {
-        "mj": 5,
+        "mj": 6,
         "marques": 3.0,
-        "encaisses": 10.0,
+        "encaisses": 13.0,
         "marques_mt1": 0.0,
-        "encaisses_mt1": 4.0,
+        "encaisses_mt1": 6.0,
         "marques_mt2": 3.0,
-        "encaisses_mt2": 6.0
+        "encaisses_mt2": 7.0
       }
     },
     "Hull": {
@@ -441,23 +441,23 @@
         "encaisses_mt2": 4.0
       },
       "ext": {
-        "mj": 5,
-        "marques": 4.0,
-        "encaisses": 6.0,
-        "marques_mt1": 2.0,
+        "mj": 6,
+        "marques": 7.0,
+        "encaisses": 8.0,
+        "marques_mt1": 3.0,
         "encaisses_mt1": 4.0,
-        "marques_mt2": 2.0,
-        "encaisses_mt2": 2.0
+        "marques_mt2": 4.0,
+        "encaisses_mt2": 4.0
       }
     },
     "Ipswich": {
       "dom": {
-        "mj": 5,
-        "marques": 6.0,
-        "encaisses": 7.0,
-        "marques_mt1": 2.0,
-        "encaisses_mt1": 5.0,
-        "marques_mt2": 4.0,
+        "mj": 6,
+        "marques": 8.0,
+        "encaisses": 9.0,
+        "marques_mt1": 3.0,
+        "encaisses_mt1": 7.0,
+        "marques_mt2": 5.0,
         "encaisses_mt2": 2.0
       },
       "ext": {
