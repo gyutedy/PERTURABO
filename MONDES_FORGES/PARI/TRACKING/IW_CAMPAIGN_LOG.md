@@ -2009,3 +2009,9 @@
 ## [2026-12-05T15:50:11Z] F01 — check-in — /home/runner/work/PERTURABO/PERTURABO/MONDES_FORGES/PARI/F01_SENTINEL/OUT/matches_intel.json — md5:b473d5b853fc3f8741b534fd3f645947 — status:done
 
 ## [2026-12-05T15:50:11Z] F02 — check-in — /home/runner/work/PERTURABO/PERTURABO/MONDES_FORGES/PARI/F02_BREACHER/OUT/analysis.json — md5:233f529384f6d9570d86967d93af10a6 — status:done
+
+## [2026-12-06T15:51:36Z] F01 — check-out — status: processing
+
+## [2026-12-06T15:51:36Z] F01 — check-in — /home/runner/work/PERTURABO/PERTURABO/MONDES_FORGES/PARI/F01_SENTINEL/OUT/matches_intel.json — md5:a764f00dc72e4c72a0f7aae60b887920 — status:done
+
+## [2026-12-06T15:51:36Z] F02 — check-in — /home/runner/work/PERTURABO/PERTURABO/MONDES_FORGES/PARI/F02_BREACHER/OUT/analysis.json — md5:6d901ff66475e0aa87255c5ebf5a31f5 — status:done
