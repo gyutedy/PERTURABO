@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T19:59:46Z",
+  "generated_at": "2026-12-08T18:53:33Z",
   "source": "football-data.co.uk (usage privé, whitelist)",
   "league_code": "E0",
   "season": "2627",
@@ -421,12 +421,12 @@
         "encaisses_mt2": 8.0
       },
       "ext": {
-        "mj": 6,
-        "marques": 3.0,
-        "encaisses": 13.0,
+        "mj": 7,
+        "marques": 4.0,
+        "encaisses": 16.0,
         "marques_mt1": 0.0,
-        "encaisses_mt1": 6.0,
-        "marques_mt2": 3.0,
+        "encaisses_mt1": 9.0,
+        "marques_mt2": 4.0,
         "encaisses_mt2": 7.0
       }
     },
@@ -441,12 +441,12 @@
         "encaisses_mt2": 4.0
       },
       "ext": {
-        "mj": 6,
-        "marques": 7.0,
+        "mj": 7,
+        "marques": 9.0,
         "encaisses": 8.0,
-        "marques_mt1": 3.0,
+        "marques_mt1": 4.0,
         "encaisses_mt1": 4.0,
-        "marques_mt2": 4.0,
+        "marques_mt2": 5.0,
         "encaisses_mt2": 4.0
       }
     },
@@ -461,13 +461,13 @@
         "encaisses_mt2": 2.0
       },
       "ext": {
-        "mj": 7,
-        "marques": 9.0,
-        "encaisses": 17.0,
+        "mj": 8,
+        "marques": 10.0,
+        "encaisses": 19.0,
         "marques_mt1": 5.0,
-        "encaisses_mt1": 7.0,
-        "marques_mt2": 4.0,
-        "encaisses_mt2": 10.0
+        "encaisses_mt1": 8.0,
+        "marques_mt2": 5.0,
+        "encaisses_mt2": 11.0
       }
     }
   }
