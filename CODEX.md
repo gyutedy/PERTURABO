@@ -260,6 +260,29 @@ _Fin du Codex / End of Codex._
 
 ---
 
+
+
+### Règle de racine (skill importable par Gemini)
+
+**FR** — Quand un dossier-projet est importé **en tant que skill Gemini**, Gemini lit
+les fichiers **à la racine du dossier**. Tout projet Codex doit donc contenir,
+**en plus des frégates** :
+
+```
+<projet>/
+├── SKILL.md       # point d'entrée GENERAL (frontmatter name+description, doctrine, index des frégates)
+├── REFERENCE.md   # contrats généraux, schémas, arborescence
+└── references/    # ARCHIVUM / CONTRACTS / LEDGER si le projet en a une
+```
+
+Le `SKILL.md` racine **ne remplace** pas les sous-frégates : il les **indexe** et donne
+la doctrine commune. Le `REFERENCE.md` racine contient ce que Gemini doit savoir
+avant d'ouvrir un skill de frégate.
+
+**EN** — A project imported as a Gemini skill is read from its **root**. Every Codex
+project must therefore have a root `SKILL.md` + `REFERENCE.md` (+ `references/`),
+indexing the frigate skills and holding the common doctrine.
+
 ## 7 · ARCHIVUM embarquée (extension optionnelle / optional extension)
 
 **FR** — Une sous-frégate Gemini peut embarquer une **copie intégrale** d'une base de
