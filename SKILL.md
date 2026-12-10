@@ -37,6 +37,66 @@ les CAPTEURS et `export_siege.py`. Il n'y a pas de script à lancer : **tout s'e
 **RÈGLE DE PRIORITÉ** : si une règle de l'ARCHIVUM contredit une instruction,
 **l'ARCHIVUM prime**. Le format (LONG/SHORT) détermine quel contrat est lu.
 
+## 0-bis. L'ARCHIVUM ET LE LEDGER SONT VIVANTS — C'EST TOI QUI LES MAINTIENS
+
+`references/ARCHIVUM/` et le ledger ne sont **pas** des documents morts que tu consultes :
+ce sont des **organes vivants que tu alimentes**. À chaque siège, tu es le seul
+responsable de leur mise à jour. Rien d'autre ne le fait à ta place (il n'y a plus de
+script, plus de runner, plus de frégate externe).
+
+### Quand tu crées une chaîne (F06_IDENTITY_FORGE)
+
+Tu **écris** directement dans l'ARCHIVUM fournie :
+
+```
+references/ARCHIVUM/channels/<slug>/
+├── channel_identity.json   ← identité complète forgée
+├── performance.json        ← initialisé (vues 0, videos_count 0)
+├── logo.png                ← si tu le génères, sinon [CONCEPT_LOGO]
+└── banner.png              ← idem
+references/ARCHIVUM/channels/registry.json
+   └── channels.<slug> = { name, handle, niche, concept, created_at,
+                            videos_count, first_video }
+```
+
+**Règle** : une chaîne n'existe **vraiment** que si elle est dans `registry.json`
+**et** dans son dossier. Si tu oublies l'un des deux, la chaîne est perdue au siège suivant.
+
+### Quand tu crées une vidéo (F03 + export)
+
+1. Tu incrémentes `videos_count` et tu renseignes `first_video` si c'est la première
+   dans `references/ARCHIVUM/channels/registry.json`.
+2. Tu mets à jour `references/ARCHIVUM/channels/<slug>/performance.json`
+   (horodatage, dernier titre, metrics si fournies).
+3. Tu écris le ledger courant : `frigates.F03.status = done`, `output_path`,
+   `gates.PORTE_3_BLUEPRINT = valide`.
+
+### Le ledger — c'est toi qui le tiens à jour
+
+À **chaque** étape et à **chaque** porte, tu écris dans le ledger courant :
+`status`, `output_path`, les hashes, les décisions de porte, `siege_id`, `format`.
+Tu ne te contentes pas de le lire au début : **tu le mets à jour en continu**.
+
+### Quand tu apprends une nouvelle règle
+
+Si l'utilisateur valide une règle de viralité (ex. nouveau pattern Confirmé par
+deux créateurs), tu l'ajoutes à `references/ARCHIVUM/rules/` — l'ARCHIVUM grandit
+ avec le siège. **Le skill est mémoire, pas seulement exécution.**
+
+### Récapitulatif des écritures obligatoires
+
+| Événement | Ce que tu écris |
+|---|---|
+| Début de siège | ledger : `siege_id`, `format`, `warsmith_brief` |
+| Porte validée | ledger : `gates.<porte> = valide` + horodatage |
+| Chaîne créée | `ARCHIVUM/channels/<slug>/` + `registry.json` |
+| Vidéo créée | `registry.json.videos_count` + `performance.json` + ledger |
+| Règle validée | `ARCHIVUM/rules/` |
+| Export fait | ledger : `status = exported`, `output_path = EXPORT_<slug>/` |
+
+**Interdit** : lire sans écrire. Si tu termines un siège sans avoir mis à jour
+l'ARCHIVUM et le ledger, le siège n'a jamais eu lieu.
+
 ## 1. DOCTRINE ABSOLUE — L'IRON (le travailleur)
 
 > *« Le fer ne questionne pas la forge. Il prend la forme du moule.
@@ -153,7 +213,7 @@ IN : concept + format identifiés. OUT : `niche_report.json`.
 3. Justifier chaque proposition par une donnée observable.
 
 ### F06_IDENTITY_FORGE — identité de chaîne
-IN : niche retenue. OUT : `channel_identity.json` + mise à jour du registry.
+IN : niche retenue. OUT : `channel_identity.json` + **écriture obligatoire** dans `references/ARCHIVUM/channels/<slug>/` et `registry.json` (voir §0-bis).
 1. 10 noms classés (memorability, SEO, brand). 2. `tone_of_voice`.
 3. Codes visuels, description, tags. 4. Concept logo/banner.
 5. Écrire dans `ARCHIVUM/channels/<slug>/` (registry, identity, performance).
@@ -229,14 +289,15 @@ EXPORT_video_NNN/
 3. Chaque JSON porte son `schema_version`.
 4. Si tu ne peux pas générer de PNG, écris `[CONCEPT_*]` avec la description complète
    dans `thumbnail_texte.md`/`codes_visuels.md` — **ne prétends pas avoir créé l'image**.
-5. Après l'export, mets `videos_count` à jour dans `ARCHIVUM/channels/registry.json`.
+5. Après l'export, mets `videos_count` et `first_video` à jour dans `references/ARCHIVUM/channels/registry.json`, mets à jour `performance.json`, et écris `status = exported` dans le ledger (voir §0-bis).
 
 ## 9. AUTO-VÉRIFICATION FINALE
 
 - [ ] Aucun mot ni image du démon dans la production
 - [ ] Squelette respecté, anti-bullshit appliqué
 - [ ] LONG ou SHORT : un seul format, contrats cohérents
-- [ ] 4 portes respectées, ledger à jour
+- [ ] 4 portes respectées, ledger **écrit** à chaque étape
+- [ ] ARCHIVUM mise à jour (registry + dossier chaîne + performance si chaîne/vidéo créée)
 - [ ] Export complet (README + CHAÎNE + VIDÉO_001 ou VIDÉO_NNN)
 - [ ] Aucun CTA dans le script, CTA dans metadata uniquement
 

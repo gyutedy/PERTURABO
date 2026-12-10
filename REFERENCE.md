@@ -23,6 +23,11 @@ PERTURABO_YOUTUBE_GEMINI/
 Chaque dossier contient `channel_identity.json`, `performance.json` et les visuels
 quand ils existent. Il n'y a pas d'autre emplacement à consulter.
 
+⚠️ **Ces fichiers sont vivants** : c'est le skill lui-même qui les **écrit** quand il
+forge une chaîne ou une vidéo (§0-bis du `SKILL.md`). Le skill est le seul responsable
+de la mise à jour de l'ARCHIVUM **et** du ledger : il n'y a plus de script ni de runner
+pour le faire à sa place. Lire sans écrire = siège inexistant.
+
 ## Pourquoi un seul gros SKILL.md
 
 Le modèle Gemini importe un **dossier-skill** et lit ses fichiers racine.
