@@ -13,9 +13,21 @@ Gemini les refusait (trop gros). Ici, le skill ne contient que **2 fichiers** (~
 
 ```
 PERTURABO_YOUTUBE_DRIVE/
-├── SKILL.md       # le projet complet + les instructions Drive
-└── REFERENCE.md   # ce fichier
+├── SKILL.md        # LE projet complet + instructions Drive (à importer dans Gemini)
+├── REFERENCE.md    # ce fichier (à importer dans Gemini)
+└── all_drive/      # TOUT ce qu'il faut uploader dans Drive (une seule fois)
+    ├── README_UPLOAD.md   # procédure d'upload
+    ├── ARCHIVUM/          # 18 Mo, 228 fichiers
+    ├── CONTRACTS/
+    ├── EXPORT_the_stormist/
+    ├── TRACKING/  SHARED/
+    ├── IW_CUSTOS.py  RUBICON.md  VERBUM.md
+    ├── capt_targets.json  capt_videos.json
+    └── liber_youtube.json # ledger de départ
 ```
+
+⚠️ Gemini importe **uniquement** `SKILL.md` + `REFERENCE.md`. Le dossier `all_drive/`
+est le paquet d'initialisation Drive, jamais importé dans le chat.
 
 ## Chemins Drive — source de vérité
 
