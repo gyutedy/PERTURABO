@@ -1923,7 +1923,8 @@
     "inject CAPTEURS 2026-12-16T17:27:18Z [E0]: 0 auto / 2 manquants",
     "inject CAPTEURS 2026-12-17T13:36:11Z [E0]: 0 auto / 2 manquants",
     "inject CAPTEURS 2026-12-18T13:09:07Z [E0]: 0 auto / 2 manquants",
-    "inject CAPTEURS 2026-12-19T12:37:28Z [E0]: 0 auto / 2 manquants"
+    "inject CAPTEURS 2026-12-19T12:37:28Z [E0]: 0 auto / 2 manquants",
+    "inject CAPTEURS 2026-12-20T12:43:28Z [E0]: 0 auto / 2 manquants"
   ],
   "notes_count": 0
 }
